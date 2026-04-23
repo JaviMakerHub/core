@@ -1338,6 +1338,9 @@ class IntentResponseType(
     ERROR = "error"
     """Response is an error"""
 
+    FOLLOW_UP = "follow_up"
+    """Intent requires follow-up from the user"""
+
 
 class IntentResponseErrorCode(StrEnum):
     """Reason for an intent response error."""

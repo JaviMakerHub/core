@@ -269,6 +269,9 @@ class ScriptIntentHandler(intent.IntentHandler):
                 speech["type"],
             )
 
+            if speech.get("continue_conversation", False):
+                response.response_type = intent.IntentResponseType.FOLLOW_UP
+
         if reprompt is not None:
             text_reprompt = reprompt["text"].async_render(slots, parse_result=False)
             if text_reprompt:

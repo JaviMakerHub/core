@@ -492,7 +492,8 @@ class DefaultAgent(ConversationEntity):
             )
         )
 
-        continue_conv = True
+        continue_conv = response.response_type == intent.IntentResponseType.FOLLOW_UP
+        # continue_conv = True
         return ConversationResult(
             response=response, 
             conversation_id=chat_log.conversation_id,
