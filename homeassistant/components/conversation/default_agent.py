@@ -492,8 +492,11 @@ class DefaultAgent(ConversationEntity):
             )
         )
 
+        continue_conv = True
         return ConversationResult(
-            response=response, conversation_id=chat_log.conversation_id
+            response=response, 
+            conversation_id=chat_log.conversation_id,
+            continue_conversation=continue_conv
         )
 
     async def _async_process_intent_result(

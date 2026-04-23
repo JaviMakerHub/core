@@ -38,6 +38,8 @@ CONF_CONTENT = "content"
 CONF_TEXT = "text"
 CONF_ASYNC_ACTION = "async_action"
 
+CONF_CONTINUE_CONVERSATION = "continue_conversation"
+
 DEFAULT_CONF_ASYNC_ACTION = False
 
 CONFIG_SCHEMA = vol.Schema(
@@ -61,6 +63,7 @@ CONFIG_SCHEMA = vol.Schema(
                 vol.Optional(CONF_SPEECH): {
                     vol.Optional(CONF_TYPE, default="plain"): cv.string,
                     vol.Required(CONF_TEXT): cv.template,
+                    vol.Optional(CONF_CONTINUE_CONVERSATION, default=False): cv.boolean,
                 },
                 vol.Optional(CONF_REPROMPT): {
                     vol.Optional(CONF_TYPE, default="plain"): cv.string,
@@ -280,5 +283,8 @@ class ScriptIntentHandler(intent.IntentHandler):
                 card["content"].async_render(slots, parse_result=False),
                 card["type"],
             )
+
+        if self.config.get(CONF_CONTINUE_CONVERSATION, False):
+            response.response_type = intent.IntentResponseType.FOLLOW_UP
 
         return response
